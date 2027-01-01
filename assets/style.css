@@ -494,7 +494,8 @@ p:lang(ko), li:lang(ko) { line-height: 1.7; }
   .cv-section { grid-template-columns: minmax(0, 1fr) minmax(0, 3.2fr); padding-block: 7pt 12pt; break-inside: avoid; }
   .cv-section:last-child { padding-bottom: 0; }
   .cv-entries :is(p, dd) { max-width: none; }
-  .cv-item { padding-block: 6pt; break-inside: avoid; }
+  .cv-intro { padding-bottom: 7pt; }
+  .cv-item { padding-block: 5pt; break-inside: avoid; }
   .cv-item:first-child { padding-top: 0; }
   .cv-item-head { flex-direction: row; }
   .cv-link:not(.link-row) { display: none; }
