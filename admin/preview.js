@@ -5,14 +5,16 @@ CMS.registerPreviewStyle('/assets/style.css');
 // in slices instead (ko-font.css).
 CMS.registerPreviewStyle('/admin/ko-font.css');
 // The editor wraps the text in containers of its own, so the article's spacing is applied to them
-// here; an image on a line of its own is shown on a plate, as build.py sets it.
+// here; a link, and an image on a line of its own, are set as build.py sets them.
 CMS.registerPreviewStyle(`
-  .preview-draft { margin-bottom: var(--space-4); color: var(--accent); }
+  .article-body [data-rich-text-preview] a { text-decoration: underline; text-decoration-thickness: var(--hair); text-decoration-skip-ink: none; text-underline-offset: .22em; overflow-wrap: anywhere; }
+  .preview-draft { margin-bottom: 1rem; color: var(--dim); }
   .article-body [data-rich-text-preview] > :is(p, h2, h3, ul, ol, blockquote, hr) { max-width: var(--measure); }
-  .article-body [data-rich-text-preview] > * + :not(h2, h3, hr) { margin-top: var(--space-5); }
-  .article-body [data-rich-text-preview] > h3 + * { margin-top: var(--space-3); }
-  .article-body [data-rich-text-preview] > hr + * { margin-top: var(--space-7); }
-  .article-body :is([data-rich-text-preview] > img, p > img:only-child) { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; padding: var(--space-5) var(--space-6); border: 1px solid var(--line); outline: 1px solid var(--line); outline-offset: -.4375rem; background: var(--grain), var(--paper-deep); }
+  .article-body [data-rich-text-preview] > * + * { margin-top: 1rem; }
+  .article-body [data-rich-text-preview] > :is(h2, h3):not(:first-child) { margin-top: 2.5rem; }
+  .article-body [data-rich-text-preview] > :is(h2, h3) + * { margin-top: .625rem; }
+  .article-body [data-rich-text-preview] > :is(hr:not(:first-child), hr + *) { margin-top: var(--section); }
+  .article-body :is([data-rich-text-preview] > img, p > img:only-child) { display: block; width: 100%; height: auto; max-height: 80vh; object-fit: contain; object-position: 0 50%; filter: grayscale(1); }
 `, { raw: true });
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
